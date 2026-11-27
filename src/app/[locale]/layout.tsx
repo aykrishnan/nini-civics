@@ -28,7 +28,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <header className="site-header">
           <nav className="wrap nav">
             <Link href={`/${locale}`} className="brand">
-              <span aria-hidden>★</span> {t("appName")}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/logo-white.png" alt={t("appName")} width={895} height={545} className="brand-logo" />
             </Link>
             <div className="nav-links">
               <Link href={`/${locale}/civics`}>{t("nav.civics")}</Link>

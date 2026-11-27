@@ -7,6 +7,12 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
   const t = getT(locale);
   return (
     <div className="home">
+      {/* Each logo's background matches the page background in that color mode. */}
+      <picture className="home-logo">
+        <source srcSet="/brand/logo-dark.png" media="(prefers-color-scheme: dark)" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/logo-light.png" alt={t("appName")} width={936} height={597} />
+      </picture>
       <h1 className="hero">{t("tagline")}</h1>
       <div className="home-grid">
         <Link href={`/${locale}/civics`} className="big-card civics">
