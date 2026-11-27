@@ -70,6 +70,7 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--muted); }
 .footer { color: var(--muted); font-size: 0.8rem; padding-top: 1.5rem; padding-bottom: 2rem; border-top: 1px solid var(--line); }
 .footer p { margin: 0 0 0.5rem; }
 .footer a { color: inherit; }
+.footer .offline-ready { font-weight: 600; }
 .about { max-width: 42rem; }
 .about p { font-size: 1.05rem; line-height: 1.65; }
 .about-link { font-weight: 600; }

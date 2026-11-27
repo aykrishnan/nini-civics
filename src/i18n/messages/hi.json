@@ -66,5 +66,6 @@
   "interview.example": "उदाहरण",
   "interview.whyAsked": "यह क्यों पूछा जाता है",
   "interview.search": "इंटरव्यू के शब्द खोजें",
-  "common.back": "वापस"
+  "common.back": "वापस",
+  "offline.ready": "इस डिवाइस पर सेव है: बिना इंटरनेट के भी चलता है।"
 }

@@ -66,5 +66,6 @@
   "interview.example": "Przykład",
   "interview.whyAsked": "Dlaczego o to pytają",
   "interview.search": "Szukaj słów z rozmowy",
-  "common.back": "Wstecz"
+  "common.back": "Wstecz",
+  "offline.ready": "Zapisano na tym urządzeniu: działa bez internetu."
 }

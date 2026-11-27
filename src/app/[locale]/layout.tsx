@@ -5,6 +5,7 @@ import "../globals.css";
 import { isLocale, localeInfo, locales } from "@/i18n/config";
 import { getT } from "@/i18n/messages";
 import { LanguagePicker } from "@/components/LanguagePicker";
+import { OfflineSupport } from "@/components/OfflineSupport";
 
 export function generateStaticParams() {
   return locales.map((l) => ({ locale: l.code }));
@@ -52,6 +53,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <p>
             <Link href={`/${locale}/about`}>{t("nav.about")}</Link>
           </p>
+          <OfflineSupport locale={locale} readyText={t("offline.ready")} />
         </footer>
       </body>
     </html>

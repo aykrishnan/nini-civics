@@ -66,5 +66,6 @@
   "interview.example": "例子",
   "interview.whyAsked": "为什么要问",
   "interview.search": "搜索面试用词",
-  "common.back": "返回"
+  "common.back": "返回",
+  "offline.ready": "已保存到本设备：没有网络也能使用。"
 }

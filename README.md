@@ -78,5 +78,5 @@ The test itself is in English (unless the applicant qualifies for an exemption),
 - ⏭ Next languages: Tagalog, Vietnamese, Arabic (RTL), Korean, Russian
 - ⏭ Native-speaker review of all translation drafts
 - ✅ Logo, favicon, and home-screen icons (regenerate all with `python scripts/make-brand-assets.py <dark.png> <light.png>`)
-- ⏭ Offline support (service worker)
+- ✅ Offline: after the first visit, every page in the reader's language works without internet (`public/sw.js`, page list at `/offline-manifest.json`)
 - ⏭ English reading and writing test vocabulary

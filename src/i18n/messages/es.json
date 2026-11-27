@@ -66,5 +66,6 @@
   "interview.example": "Ejemplo",
   "interview.whyAsked": "Por qué se pregunta",
   "interview.search": "Buscar palabras de la entrevista",
-  "common.back": "Volver"
+  "common.back": "Volver",
+  "offline.ready": "Guardado en este dispositivo: funciona sin internet."
 }

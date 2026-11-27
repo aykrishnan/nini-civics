@@ -66,5 +66,6 @@
   "interview.example": "Example",
   "interview.whyAsked": "Why it's asked",
   "interview.search": "Search interview words",
-  "common.back": "Back"
+  "common.back": "Back",
+  "offline.ready": "Saved on this device: works without internet."
 }
