@@ -7,6 +7,7 @@ import { glossary } from "@/content/glossary/terms";
 import { Search, type SearchItem } from "@/components/Search";
 import { Thumb } from "@/components/Thumb";
 import { ICON_CREDIT } from "@/content/images";
+import { formatLived } from "@/lib/lived";
 
 const PARTS: TopicPart[] = ["government", "history", "people", "symbols"];
 // People read best in the order they lived; other sections stay alphabetical.
@@ -85,7 +86,7 @@ export default async function CivicsHome({ params }: { params: Promise<{ locale:
                   <Thumb slug={tp.slug} />
                   <span className="topic-card-text">
                     <strong>{tp.title}</strong>
-                    {tp.lived && <em className="lived">{tp.lived}</em>}
+                    {tp.lived && <em className="lived">{formatLived(tp.lived, t)}</em>}
                     <span>{tp.summary}</span>
                   </span>
                 </Link>

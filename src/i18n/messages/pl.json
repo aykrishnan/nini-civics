@@ -67,5 +67,18 @@
   "interview.whyAsked": "Dlaczego o to pytają",
   "interview.search": "Szukaj słów z rozmowy",
   "common.back": "Wstecz",
-  "offline.ready": "Zapisano na tym urządzeniu: działa bez internetu."
+  "offline.ready": "Zapisano na tym urządzeniu: działa bez internetu.",
+  "meta.title": "Nini Civics: przygotowanie do testu na obywatelstwo USA",
+  "meta.description": "Zrozum idee stojące za testem z wiedzy o społeczeństwie i rozmową N-400 przy naturalizacji w USA.",
+  "lived.about": "ok. {y}",
+  "lived.decade": "ok. {y}",
+  "portrait.publicDomain": "Domena publiczna",
+  "section.Principles of American Government": "Zasady amerykańskiego rządu",
+  "section.System of Government": "System rządów",
+  "section.Rights and Responsibilities": "Prawa i obowiązki",
+  "section.Colonial Period and Independence": "Okres kolonialny i niepodległość",
+  "section.1800s": "XIX wiek",
+  "section.Recent American History and Other Important Historical Information": "Najnowsza historia Ameryki i inne ważne informacje historyczne",
+  "section.Symbols": "Symbole",
+  "section.Holidays": "Święta"
 }

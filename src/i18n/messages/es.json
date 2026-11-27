@@ -67,5 +67,18 @@
   "interview.whyAsked": "Por qué se pregunta",
   "interview.search": "Buscar palabras de la entrevista",
   "common.back": "Volver",
-  "offline.ready": "Guardado en este dispositivo: funciona sin internet."
+  "offline.ready": "Guardado en este dispositivo: funciona sin internet.",
+  "meta.title": "Nini Civics: preparación para el examen de ciudadanía de EE. UU.",
+  "meta.description": "Entienda las ideas detrás del examen de educación cívica y la entrevista N-400 para la naturalización en EE. UU.",
+  "lived.about": "hacia {y}",
+  "lived.decade": "década de {y}",
+  "portrait.publicDomain": "Dominio público",
+  "section.Principles of American Government": "Principios del gobierno estadounidense",
+  "section.System of Government": "Sistema de gobierno",
+  "section.Rights and Responsibilities": "Derechos y responsabilidades",
+  "section.Colonial Period and Independence": "Período colonial e independencia",
+  "section.1800s": "Los años 1800",
+  "section.Recent American History and Other Important Historical Information": "Historia estadounidense reciente y otra información histórica importante",
+  "section.Symbols": "Símbolos",
+  "section.Holidays": "Días festivos"
 }

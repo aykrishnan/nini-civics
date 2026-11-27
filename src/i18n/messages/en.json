@@ -67,5 +67,18 @@
   "interview.whyAsked": "Why it's asked",
   "interview.search": "Search interview words",
   "common.back": "Back",
-  "offline.ready": "Saved on this device: works without internet."
+  "offline.ready": "Saved on this device: works without internet.",
+  "meta.title": "Nini Civics: U.S. citizenship test prep",
+  "meta.description": "Understand the ideas behind the U.S. naturalization civics test and N-400 interview.",
+  "lived.about": "about {y}",
+  "lived.decade": "{y}s",
+  "portrait.publicDomain": "Public domain",
+  "section.Principles of American Government": "Principles of American Government",
+  "section.System of Government": "System of Government",
+  "section.Rights and Responsibilities": "Rights and Responsibilities",
+  "section.Colonial Period and Independence": "Colonial Period and Independence",
+  "section.1800s": "1800s",
+  "section.Recent American History and Other Important Historical Information": "Recent American History and Other Important Historical Information",
+  "section.Symbols": "Symbols",
+  "section.Holidays": "Holidays"
 }

@@ -11,9 +11,13 @@ export function generateStaticParams() {
   return locales.map((l) => ({ locale: l.code }));
 }
 
-export const metadata: Metadata = {
-  title: "Nini Civics: U.S. citizenship test prep",
-  description: "Understand the ideas behind the U.S. naturalization civics test and N-400 interview.",
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getT(isLocale(locale) ? locale : "en");
+  return { ...metadata, title: t("meta.title"), description: t("meta.description") };
+}
+
+const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   // Generated from public/brand/logo-white.png on the header navy.
   icons: {

@@ -67,5 +67,18 @@
   "interview.whyAsked": "यह क्यों पूछा जाता है",
   "interview.search": "इंटरव्यू के शब्द खोजें",
   "common.back": "वापस",
-  "offline.ready": "इस डिवाइस पर सेव है: बिना इंटरनेट के भी चलता है।"
+  "offline.ready": "इस डिवाइस पर सेव है: बिना इंटरनेट के भी चलता है।",
+  "meta.title": "Nini Civics: अमेरिकी नागरिकता परीक्षा की तैयारी",
+  "meta.description": "अमेरिकी नागरिकता के सिविक्स टेस्ट और N-400 इंटरव्यू के पीछे के विचारों को समझें।",
+  "lived.about": "लगभग {y}",
+  "lived.decade": "{y} का दशक",
+  "portrait.publicDomain": "सार्वजनिक डोमेन",
+  "section.Principles of American Government": "अमेरिकी सरकार के सिद्धांत",
+  "section.System of Government": "सरकार की प्रणाली",
+  "section.Rights and Responsibilities": "अधिकार और ज़िम्मेदारियाँ",
+  "section.Colonial Period and Independence": "औपनिवेशिक काल और स्वतंत्रता",
+  "section.1800s": "1800 का दौर",
+  "section.Recent American History and Other Important Historical Information": "हाल का अमेरिकी इतिहास और अन्य महत्वपूर्ण ऐतिहासिक जानकारी",
+  "section.Symbols": "प्रतीक",
+  "section.Holidays": "छुट्टियाँ"
 }

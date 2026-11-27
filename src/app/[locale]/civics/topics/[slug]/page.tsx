@@ -6,7 +6,8 @@ import { getTopic, getTopics, questionById } from "@/lib/content";
 import { Markup } from "@/lib/markup";
 import { QuestionAnswers } from "@/components/QuestionAnswers";
 import { Thumb } from "@/components/Thumb";
-import { portraits } from "@/content/images";
+import { portraitFor } from "@/content/images-i18n";
+import { formatLived } from "@/lib/lived";
 
 export function generateStaticParams() {
   return locales.flatMap((l) => getTopics(l.code).map((t) => ({ locale: l.code, slug: t.slug })));
@@ -20,7 +21,7 @@ export default async function TopicPage({ params }: { params: Promise<{ locale: 
   const messages = getMessages(locale);
   const all = getTopics(locale);
   const titles = Object.fromEntries(all.map((x) => [x.slug, x.title]));
-  const portrait = portraits[slug];
+  const portrait = portraitFor(slug, locale);
 
   return (
     <article className="topic">
@@ -40,7 +41,7 @@ export default async function TopicPage({ params }: { params: Promise<{ locale: 
           <figcaption>
             {portrait.credit}{" "}
             <a href={portrait.commons} target="_blank" rel="noopener noreferrer">
-              {portrait.license}
+              {portrait.license === "Public domain" ? t("portrait.publicDomain") : portrait.license}
             </a>
           </figcaption>
         </figure>
@@ -49,7 +50,7 @@ export default async function TopicPage({ params }: { params: Promise<{ locale: 
         {!portrait && <Thumb slug={slug} size={44} />}
         <span>{topic.title}</span>
       </h1>
-      {topic.lived && <p className="lived">{topic.lived}</p>}
+      {topic.lived && <p className="lived">{formatLived(topic.lived, t)}</p>}
       <p className="lede">{topic.summary}</p>
 
       <Markup source={topic.body} locale={locale} titles={titles} />

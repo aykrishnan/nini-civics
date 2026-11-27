@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Locale } from "@/i18n/config";
-import { getMessages, getT } from "@/i18n/messages";
+import { getMessages, getT, type MessageKey } from "@/i18n/messages";
 import { getTopics, questions, topicsForQuestion, type Part } from "@/lib/content";
 import { QuestionAnswers } from "@/components/QuestionAnswers";
 import questionBank from "@/content/questions/en.json";
@@ -36,7 +36,7 @@ export default async function AllQuestions({ params }: { params: Promise<{ local
             <h2>{t(`part.${part}`)}</h2>
             {sections.map((s) => (
               <div key={s}>
-                <h3>{s}</h3>
+                <h3>{t(`section.${s}` as MessageKey) ?? s}</h3>
                 {qs
                   .filter((q) => q.section === s)
                   .map((q) => (

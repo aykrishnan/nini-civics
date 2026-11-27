@@ -73,8 +73,8 @@ The test itself is in English (unless the applicant qualifies for an exemption),
 - ✅ All 128 official questions and answers, the 65/20 set, standard and 65/20 practice quizzes (with early stop, like the real test), and search across topics, questions, and interview terms
 - ✅ 45 topic pages explaining all 128 questions (including 14 "Important People" pages), with 12 diagrams
 - ✅ Thumbnails: Twemoji icons (CC BY 4.0, credited on the civics page) and public-domain portraits; sources and license notes for each portrait are in `src/content/images.ts`
-- ✅ UI, 24 interview terms, and diagram labels in English, Spanish, Hindi, Simplified Chinese, and Polish (translations are drafts); the Federalism topic is translated into Spanish and Hindi as a template
-- ⏭ Translations of the topic pages (only Federalism, in Spanish and Hindi)
+- ✅ UI, 24 interview terms, and diagram labels in English, Spanish, Hindi, Simplified Chinese, and Polish (translations are drafts). All 45 topic pages are in Spanish; Federalism is also in Hindi
+- ⏭ Topic pages in Hindi, Simplified Chinese, and Polish (Spanish is done)
 - ⏭ Next languages: Tagalog, Vietnamese, Arabic (RTL), Korean, Russian
 - ⏭ Native-speaker review of all translation drafts
 - ✅ Logo, favicon, and home-screen icons (regenerate all with `python scripts/make-brand-assets.py <dark.png> <light.png>`)
