@@ -59,8 +59,8 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--muted); }
 .site-header { background: var(--navy); color: #fff; }
 @media (prefers-color-scheme: dark) { .site-header { background: #0c1322; } }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; color: #fff; text-decoration: none; }
-.brand-logo { display: block; height: 46px; width: auto; }
+.brand { color: #fff; font-weight: 700; text-decoration: none; }
+.brand:hover { text-decoration: underline; }
 .nav-links { display: flex; align-items: center; gap: 16px; }
 .nav-links a { color: #fff; text-decoration: none; opacity: 0.92; }
 .nav-links a:hover { opacity: 1; text-decoration: underline; }
