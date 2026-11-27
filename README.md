@@ -77,6 +77,6 @@ The test itself is in English (unless the applicant qualifies for an exemption),
 - ⏭ Translations of the topic pages (only Federalism, in Spanish and Hindi)
 - ⏭ Next languages: Tagalog, Vietnamese, Arabic (RTL), Korean, Russian
 - ⏭ Native-speaker review of all translation drafts
-- ✅ Logo, favicon, and home-screen icons (generated from `public/brand/`)
+- ✅ Logo, favicon, and home-screen icons (regenerate all with `python scripts/make-brand-assets.py <dark.png> <light.png>`)
 - ⏭ Offline support (service worker)
 - ⏭ English reading and writing test vocabulary

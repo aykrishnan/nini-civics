@@ -11,7 +11,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       <picture className="home-logo">
         <source srcSet="/brand/logo-dark.png" media="(prefers-color-scheme: dark)" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-light.png" alt={t("appName")} width={936} height={597} />
+        <img src="/brand/logo-light.png" alt={t("appName")} width={948} height={586} />
       </picture>
       <h1 className="hero">{t("tagline")}</h1>
       <div className="home-grid">
