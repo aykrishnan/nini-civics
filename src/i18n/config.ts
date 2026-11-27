@@ -9,6 +9,10 @@ export const locales = [
   { code: "en", name: "English", dir: "ltr" },
   { code: "es", name: "Español", dir: "ltr" },
   { code: "hi", name: "हिन्दी", dir: "ltr" },
+  { code: "zh-Hans", name: "简体中文", dir: "ltr" },
+  { code: "pl", name: "Polski", dir: "ltr" },
+  // Planned: Tagalog (tl), Vietnamese (vi), Arabic (ar, dir "rtl"), Korean (ko), Russian (ru).
+  // The CSS uses logical properties (margin-inline-start, etc.), so "rtl" mirrors the layout.
 ] as const;
 
 export type Locale = (typeof locales)[number]["code"];

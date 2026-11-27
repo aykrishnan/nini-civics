@@ -1,4 +1,6 @@
 import type { Locale } from "@/i18n/config";
+import { zhHans } from "./i18n/zh-Hans";
+import { pl } from "./i18n/pl";
 
 // Words from the N-400 (Part 9 "Have you ever..." questions and the Oath).
 // The English `term` is always shown, because that is the word the officer
@@ -16,6 +18,17 @@ export type GlossaryEntry = {
   group: "oath" | "security" | "conduct" | "immigration" | "military";
   aliases?: string[];
   text: Partial<Record<Locale, GlossaryText>> & { en: GlossaryText };
+};
+
+/**
+ * A whole language's glossary translation in its own file
+ * (src/content/glossary/i18n/<code>.ts). Newer languages use this instead of
+ * adding a column to every entry below; both forms are merged at load.
+ */
+export type GlossaryLocale = {
+  status: "machine-draft" | "reviewed";
+  groups: Record<GlossaryEntry["group"], string>;
+  terms: Record<string, GlossaryText>;
 };
 
 export const glossaryTranslationStatus: Partial<Record<Locale, "machine-draft" | "reviewed">> = {
@@ -513,3 +526,14 @@ export const glossary: GlossaryEntry[] = [
     },
   },
 ];
+
+// Merge languages kept in their own files.
+const perLocale: Partial<Record<Locale, GlossaryLocale>> = { "zh-Hans": zhHans, pl };
+for (const [code, tr] of Object.entries(perLocale) as [Locale, GlossaryLocale][]) {
+  glossaryTranslationStatus[code] = tr.status;
+  for (const [g, name] of Object.entries(tr.groups)) glossaryGroups[g as GlossaryEntry["group"]][code] = name;
+  for (const entry of glossary) {
+    const text = tr.terms[entry.id];
+    if (text) entry.text[code] = text;
+  }
+}

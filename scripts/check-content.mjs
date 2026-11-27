@@ -115,6 +115,22 @@ else if ((Date.now() - Date.parse(checked)) / 864e5 > 120)
 for (const id of bank.questions.filter((q) => q.answerKind === "official").map((q) => q.id))
   if (!new RegExp(`\\b${id}:\\s*\\[`).test(off)) err(`officials.ts: no answer for official question ${id}`);
 
+// Per-language glossary files must cover exactly the glossary's terms, and
+// every language in i18n/config.ts needs a messages file.
+const terms = readFileSync(join(root, "src/content/glossary/terms.ts"), "utf8");
+const termIds = new Set([...terms.matchAll(/^\s+id: "([a-z0-9-]+)",/gm)].map((m) => m[1]));
+const gDir = join(root, "src/content/glossary/i18n");
+for (const f of existsSync(gDir) ? readdirSync(gDir) : []) {
+  const src = readFileSync(join(gDir, f), "utf8");
+  const body = src.slice(src.indexOf("terms: {"));
+  const keys = new Set([...body.matchAll(/^ {4}"?([a-z0-9-]+)"?: \{$/gm)].map((m) => m[1]));
+  for (const id of termIds) if (!keys.has(id)) err(`glossary/i18n/${f}: missing term "${id}"`);
+  for (const k of keys) if (!termIds.has(k)) err(`glossary/i18n/${f}: unknown term "${k}"`);
+}
+const cfg = readFileSync(join(root, "src/i18n/config.ts"), "utf8");
+for (const [, code] of cfg.matchAll(/\{ code: "([A-Za-z-]+)"/g))
+  if (!existsSync(join(root, "src/i18n/messages", `${code}.json`))) err(`i18n: no messages file for "${code}"`);
+
 const covered = new Set([...en.values()].flatMap((t) => csv(t.meta.questions).map(Number)));
 console.log(`Topics: ${en.size}. Questions explained by a topic: ${covered.size}/128.`);
 for (const w of warnings) console.warn("warn: " + w);

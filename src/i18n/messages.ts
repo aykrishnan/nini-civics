@@ -1,12 +1,14 @@
 import en from "./messages/en.json";
 import es from "./messages/es.json";
 import hi from "./messages/hi.json";
+import zhHans from "./messages/zh-Hans.json";
+import pl from "./messages/pl.json";
 import type { Locale } from "./config";
 
 export type MessageKey = keyof typeof en;
 export type Messages = Record<MessageKey, string>;
 
-const all: Record<Locale, Partial<Messages>> = { en, es, hi };
+const all: Record<Locale, Partial<Messages>> = { en, es, hi, "zh-Hans": zhHans, pl };
 
 /** Full message dictionary for a locale; missing keys fall back to English. */
 export function getMessages(locale: Locale): Messages {

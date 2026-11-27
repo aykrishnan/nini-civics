@@ -95,7 +95,7 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--muted); }
 .r-title { font-weight: 600; }
 .r-sub { color: var(--muted); font-size: 0.85rem; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .action-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 20px 0; }
-.action { display: flex; flex-direction: column; gap: 2px; text-align: left; padding: 16px 18px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); color: var(--ink); text-decoration: none; font: inherit; cursor: pointer; }
+.action { display: flex; flex-direction: column; gap: 2px; text-align: start; padding: 16px 18px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); color: var(--ink); text-decoration: none; font: inherit; cursor: pointer; }
 .action span { color: var(--muted); font-size: 0.9rem; }
 .action.primary { border-color: var(--navy); }
 .action:hover { border-color: var(--navy); }
@@ -110,10 +110,10 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--muted); }
 .thumb.icon { background: var(--bg); border: 1px solid var(--line); }
 .thumb.portrait { border-radius: 50%; background-repeat: no-repeat; background-color: var(--line); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); }
 .topic-title { display: flex; align-items: center; gap: 12px; }
-.portrait-figure { float: right; width: min(38%, 220px); margin: 1rem 0 0.75rem 1.25rem; }
+.portrait-figure { float: inline-end; width: min(38%, 220px); margin-block: 1rem 0.75rem; margin-inline: 1.25rem 0; }
 .portrait-figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 .portrait-figure figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 6px; line-height: 1.35; }
-@media (max-width: 560px) { .portrait-figure { width: 40%; margin-left: 0.9rem; } }
+@media (max-width: 560px) { .portrait-figure { width: 40%; margin-inline-start: 0.9rem; } }
 .covers, .sources { clear: both; }
 .credits { margin-top: 2rem; }
 .topic-card:hover { border-color: var(--navy); }
@@ -124,23 +124,23 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--muted); }
 .notice { background: var(--warn); padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; }
 .notice.legal { background: var(--a); color: var(--a-ink); }
 .prose-civics p, .prose-civics li { max-width: 68ch; }
-.prose-civics ul { padding-left: 1.2rem; }
+.prose-civics ul { padding-inline-start: 1.2rem; }
 .prose-civics li { margin: 0.35rem 0; }
-.callout { background: var(--card); border-left: 5px solid var(--navy); padding: 14px 18px; border-radius: 0 12px 12px 0; margin: 1rem 0 1.5rem; font-size: 1.05rem; }
+.callout { background: var(--card); border-inline-start: 5px solid var(--navy); padding: 14px 18px; border-start-end-radius: 12px; border-end-end-radius: 12px; margin: 1rem 0 1.5rem; font-size: 1.05rem; }
 .topic-link { color: var(--link); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; font-weight: 500; }
 .ext-link::after { content: " ↗"; font-size: 0.8em; }
 .q-chip { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 0 6px; border-radius: 6px; background: var(--c); color: var(--c-ink); text-decoration: none; vertical-align: 1px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 6px 12px; border-radius: 99px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: 0.9rem; }
-.sources ul { font-size: 0.9rem; padding-left: 1.2rem; }
+.sources ul { font-size: 0.9rem; padding-inline-start: 1.2rem; }
 
 /* question cards */
 .qcard, .term { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 8px 0; scroll-margin-top: 16px; }
 .qcard summary, .term summary { cursor: pointer; font-weight: 600; }
 .term summary { font-size: 1.05rem; }
 .qnum { display: inline-block; min-width: 2.6em; color: var(--muted); font-weight: 700; font-size: 0.85rem; }
-.badge { display: inline-block; margin-left: 8px; font-size: 0.7rem; padding: 1px 7px; border-radius: 99px; background: #f4c542; color: #3a2c00; font-weight: 700; vertical-align: 2px; }
-.answers ul { margin: 8px 0; padding-left: 1.2rem; }
+.badge { display: inline-block; margin-inline-start: 8px; font-size: 0.7rem; padding: 1px 7px; border-radius: 99px; background: #f4c542; color: #3a2c00; font-weight: 700; vertical-align: 2px; }
+.answers ul { margin: 8px 0; padding-inline-start: 1.2rem; }
 .warn { background: var(--warn); padding: 6px 10px; border-radius: 8px; margin: 8px 0; font-size: 0.9rem; }
 .why-link { display: block; margin-top: 6px; font-size: 0.95rem; font-weight: 500; }
 .example { background: var(--bg); padding: 10px 12px; border-radius: 8px; }
@@ -183,11 +183,11 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--muted); }
 .compare-row { display: contents; }
 .compare-row > div { padding: 8px 10px; border-top: 1px solid var(--line); }
 .compare-label { color: var(--muted); font-weight: 600; }
-.compare-head { padding: 8px 10px; font-weight: 700; text-align: left; border-radius: 8px 8px 0 0; }
+.compare-head { padding: 8px 10px; font-weight: 700; text-align: start; border-radius: 8px 8px 0 0; }
 .compare-head.a { background: var(--a); color: var(--a-ink); }
 .compare-head.b { background: var(--b); color: var(--b-ink); }
 .timeline { list-style: none; padding: 0; margin: 0; position: relative; }
-.timeline::before { content: ""; position: absolute; left: 3.4em; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.timeline::before { content: ""; position: absolute; inset-inline-start: 3.4em; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
 .timeline li { display: flex; gap: 1.6em; align-items: baseline; padding: 4px 0; position: relative; }
 .timeline .year { width: 3em; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
-.timeline li::before { content: ""; position: absolute; left: 3.15em; top: 0.75em; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.timeline li::before { content: ""; position: absolute; inset-inline-start: 3.15em; top: 0.75em; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
