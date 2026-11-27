@@ -1,5 +1,5 @@
 {
-  "appName": "Civics Prep",
+  "appName": "Nini Civics",
   "tagline": "Zrozum amerykański rząd i historię, zamiast tylko uczyć się na pamięć.",
   "home.civics": "Test z wiedzy obywatelskiej",
   "home.civicsDesc": "Poznaj idee stojące za 128 oficjalnymi pytaniami, a potem poćwicz.",
@@ -10,6 +10,9 @@
   "nav.civics": "Wiedza obywatelska",
   "nav.interview": "Rozmowa",
   "nav.language": "Język",
+  "nav.about": "O aplikacji",
+  "about.title": "O Nini Civics",
+  "about.website": "Odwiedź aykrishnan.com",
   "civics.title": "Test z wiedzy obywatelskiej",
   "civics.searchPlaceholder": "Szukaj: np. Federalist Papers, weto, 10. poprawka",
   "civics.practice": "Test próbny",

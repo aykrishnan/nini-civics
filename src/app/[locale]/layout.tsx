@@ -11,7 +11,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: "Civics Prep: U.S. citizenship test",
+  title: "Nini Civics: U.S. citizenship test prep",
   description: "Understand the ideas behind the U.S. naturalization civics test and N-400 interview.",
   manifest: "/manifest.webmanifest",
 };
@@ -38,7 +38,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           </nav>
         </header>
         <main className="wrap main">{children}</main>
-        <footer className="wrap footer">{t("home.disclaimer")}</footer>
+        <footer className="wrap footer">
+          <p>{t("home.disclaimer")}</p>
+          <p>
+            <Link href={`/${locale}/about`}>{t("nav.about")}</Link>
+          </p>
+        </footer>
       </body>
     </html>
   );

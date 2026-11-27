@@ -1,5 +1,5 @@
 {
-  "appName": "Civics Prep",
+  "appName": "Nini Civics",
   "tagline": "अमेरिका की सरकार और इतिहास को समझिए, सिर्फ़ रटिए नहीं।",
   "home.civics": "नागरिक शास्त्र (सिविक्स) परीक्षा",
   "home.civicsDesc": "128 आधिकारिक प्रश्नों के पीछे के विचार समझिए, फिर अभ्यास कीजिए।",
@@ -10,6 +10,9 @@
   "nav.civics": "सिविक्स",
   "nav.interview": "इंटरव्यू",
   "nav.language": "भाषा",
+  "nav.about": "परिचय",
+  "about.title": "Nini Civics के बारे में",
+  "about.website": "aykrishnan.com पर जाएँ",
   "civics.title": "सिविक्स परीक्षा",
   "civics.searchPlaceholder": "खोजें: जैसे Federalist Papers, veto, 10th Amendment",
   "civics.practice": "अभ्यास क्विज़",

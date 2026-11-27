@@ -1,5 +1,5 @@
 {
-  "appName": "Civics Prep",
+  "appName": "Nini Civics",
   "tagline": "Entienda el gobierno y la historia de Estados Unidos, no solo los memorice.",
   "home.civics": "Examen de educación cívica",
   "home.civicsDesc": "Aprenda las ideas detrás de las 128 preguntas oficiales y luego practique.",
@@ -10,6 +10,9 @@
   "nav.civics": "Educación cívica",
   "nav.interview": "Entrevista",
   "nav.language": "Idioma",
+  "nav.about": "Acerca de",
+  "about.title": "Acerca de Nini Civics",
+  "about.website": "Visitar aykrishnan.com",
   "civics.title": "Examen de educación cívica",
   "civics.searchPlaceholder": "Buscar: p. ej. Federalist Papers, veto, Décima Enmienda",
   "civics.practice": "Examen de práctica",

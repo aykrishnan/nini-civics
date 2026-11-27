@@ -1,5 +1,5 @@
 {
-  "appName": "公民入籍备考",
+  "appName": "Nini Civics",
   "tagline": "理解美国的政府和历史，而不只是死记硬背。",
   "home.civics": "公民考试",
   "home.civicsDesc": "了解 128 道官方考题背后的道理，然后练习。",
@@ -10,6 +10,9 @@
   "nav.civics": "公民考试",
   "nav.interview": "面试",
   "nav.language": "语言",
+  "nav.about": "关于",
+  "about.title": "关于 Nini Civics",
+  "about.website": "访问 aykrishnan.com",
   "civics.title": "公民考试",
   "civics.searchPlaceholder": "搜索：例如 Federalist Papers、否决权、第十修正案",
   "civics.practice": "模拟测验",

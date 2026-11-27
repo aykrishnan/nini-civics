@@ -1,4 +1,4 @@
-# Civics Prep
+# Nini Civics
 
 A study app for the U.S. naturalization civics test (2025 version, 128 questions) and the N-400 interview. It focuses on *understanding* rather than memorizing: short topic pages explain why things are the way they are, with diagrams and inline links between ideas.
 

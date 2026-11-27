@@ -1,5 +1,5 @@
 {
-  "appName": "Civics Prep",
+  "appName": "Nini Civics",
   "tagline": "Understand America's government and history, not just memorize it.",
   "home.civics": "Civics test",
   "home.civicsDesc": "Learn the ideas behind the 128 official questions, then practice.",
@@ -10,6 +10,9 @@
   "nav.civics": "Civics",
   "nav.interview": "Interview",
   "nav.language": "Language",
+  "nav.about": "About",
+  "about.title": "About Nini Civics",
+  "about.website": "Visit aykrishnan.com",
   "civics.title": "Civics test",
   "civics.searchPlaceholder": "Search: e.g. Federalist Papers, veto, 10th Amendment",
   "civics.practice": "Practice quiz",

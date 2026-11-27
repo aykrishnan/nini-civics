@@ -68,6 +68,11 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--muted); }
 .lang select { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; padding: 4px 6px; font: inherit; font-size: 0.9rem; }
 .lang option { color: #000; }
 .footer { color: var(--muted); font-size: 0.8rem; padding-top: 1.5rem; padding-bottom: 2rem; border-top: 1px solid var(--line); }
+.footer p { margin: 0 0 0.5rem; }
+.footer a { color: inherit; }
+.about { max-width: 42rem; }
+.about p { font-size: 1.05rem; line-height: 1.65; }
+.about-link { font-weight: 600; }
 
 /* home */
 .hero { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 2rem 0 1.5rem; }
