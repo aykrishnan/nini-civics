@@ -14,6 +14,15 @@ export const metadata: Metadata = {
   title: "Nini Civics: U.S. citizenship test prep",
   description: "Understand the ideas behind the U.S. naturalization civics test and N-400 interview.",
   manifest: "/manifest.webmanifest",
+  // Generated from public/brand/logo-white.png on the header navy.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/icons/icon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180" },
+  },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1f3a68" };
