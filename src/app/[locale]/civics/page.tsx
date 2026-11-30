@@ -8,6 +8,7 @@ import { Search, type SearchItem } from "@/components/Search";
 import { Thumb } from "@/components/Thumb";
 import { ICON_CREDIT } from "@/content/images";
 import { formatLived } from "@/lib/lived";
+import { SavedTopics } from "@/components/Study";
 
 const PARTS: TopicPart[] = ["government", "history", "people", "symbols"];
 // People read best in the order they lived; other sections stay alphabetical.
@@ -60,6 +61,8 @@ export default async function CivicsHome({ params }: { params: Promise<{ locale:
         noResults={t("civics.noResults")}
         labels={{ topic: t("civics.topicsLabel"), question: t("civics.questionsLabel"), term: t("civics.termsLabel") }}
       />
+
+      <SavedTopics locale={locale} titles={Object.fromEntries(topics.map((tp) => [tp.slug, tp.title]))} />
 
       <div className="action-row">
         <Link href={`/${locale}/civics/quiz`} className="action primary">

@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { makeT, type Messages } from "@/i18n/messages";
 import type { Question } from "@/lib/content";
 import { QuestionAnswers } from "./QuestionAnswers";
+import { QuestionNote } from "./Study";
 
 // Rules from the official USCIS M-1778 (09/25) introduction:
 //   standard: officer asks up to 20 of the 128 questions; 12 correct to pass.
@@ -95,6 +96,7 @@ export function Quiz({
                   <span className="qnum">Q{q.id}</span> {q.question}
                 </p>
                 <QuestionAnswers q={q} messages={messages} />
+                <QuestionNote id={q.id} />
                 {explains[q.id]?.map((slug) => (
                   <Link key={slug} href={`/${locale}/civics/topics/${slug}`} className="why-link">
                     💡 {t("question.learnWhy")}: {titles[slug]}
@@ -136,6 +138,7 @@ export function Quiz({
       ) : (
         <>
           <QuestionAnswers q={q} messages={messages} />
+          <QuestionNote key={q.id} id={q.id} />
           {explains[q.id]?.map((slug) => (
             <Link key={slug} href={`/${locale}/civics/topics/${slug}`} className="why-link" target="_blank">
               💡 {t("question.learnWhy")}: {titles[slug]}

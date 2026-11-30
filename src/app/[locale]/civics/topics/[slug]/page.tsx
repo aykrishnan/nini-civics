@@ -8,6 +8,7 @@ import { QuestionAnswers } from "@/components/QuestionAnswers";
 import { Thumb } from "@/components/Thumb";
 import { portraitFor } from "@/content/images-i18n";
 import { formatLived } from "@/lib/lived";
+import { QuestionNote, SaveTopicButton, TopicNotes } from "@/components/Study";
 
 export function generateStaticParams() {
   return locales.flatMap((l) => getTopics(l.code).map((t) => ({ locale: l.code, slug: t.slug })));
@@ -52,8 +53,11 @@ export default async function TopicPage({ params }: { params: Promise<{ locale: 
       </h1>
       {topic.lived && <p className="lived">{formatLived(topic.lived, t)}</p>}
       <p className="lede">{topic.summary}</p>
+      <SaveTopicButton slug={slug} />
 
       <Markup source={topic.body} locale={locale} titles={titles} />
+
+      <TopicNotes slug={slug} />
 
       <section className="covers">
         <h2>{t("topic.covers")}</h2>
@@ -67,6 +71,7 @@ export default async function TopicPage({ params }: { params: Promise<{ locale: 
                 {q.star6520 && <span className="badge" title={t("question.star6520Help")}>★ 65/20</span>}
               </summary>
               <QuestionAnswers q={q} messages={messages} />
+              <QuestionNote id={id} />
             </details>
           );
         })}

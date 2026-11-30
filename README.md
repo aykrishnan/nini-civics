@@ -80,3 +80,5 @@ The test itself is in English (unless the applicant qualifies for an exemption),
 - ✅ Logo, favicon, and home-screen icons (regenerate all with `python scripts/make-brand-assets.py <dark.png> <light.png>`)
 - ✅ Offline: after the first visit, every page in the reader's language works without internet (`public/sw.js`, page list at `/offline-manifest.json`)
 - ⏭ English reading and writing test vocabulary
+- ✅ Saved topics and notes (a notepad per topic, a note per question), stored only in the browser on this device (`src/lib/study.ts`), with backup and restore by file and a delete button on `/[locale]/notes`
+- ⏭ User accounts and syncing across devices (planned with a downloadable app). All storage goes through `src/lib/study.ts`, so only that file needs to change

@@ -5,6 +5,7 @@ import { getTopics, questions, topicsForQuestion, type Part } from "@/lib/conten
 import { QuestionAnswers } from "@/components/QuestionAnswers";
 import questionBank from "@/content/questions/en.json";
 import { OpenHash } from "@/components/OpenHash";
+import { QuestionNote } from "@/components/Study";
 
 const PARTS: Part[] = ["government", "history", "symbols"];
 
@@ -46,6 +47,7 @@ export default async function AllQuestions({ params }: { params: Promise<{ local
                         {q.star6520 && <span className="badge" title={t("question.star6520Help")}>★ 65/20</span>}
                       </summary>
                       <QuestionAnswers q={q} messages={messages} />
+                      <QuestionNote id={q.id} />
                       {explains.get(q.id)?.map((slug) => (
                         <Link key={slug} href={`/${locale}/civics/topics/${slug}`} className="why-link">
                           💡 {t("question.learnWhy")}: {titles[slug]}

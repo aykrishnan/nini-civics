@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import { isLocale, localeInfo, locales } from "@/i18n/config";
-import { getT } from "@/i18n/messages";
+import { getMessages, getT } from "@/i18n/messages";
 import { LanguagePicker } from "@/components/LanguagePicker";
 import { OfflineSupport } from "@/components/OfflineSupport";
+import { StudyLabelsProvider } from "@/components/Study";
 
 export function generateStaticParams() {
   return locales.map((l) => ({ locale: l.code }));
@@ -36,6 +37,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = getT(locale);
+  const studyLabels = Object.fromEntries(Object.entries(getMessages(locale)).filter(([k]) => k.startsWith("study.")));
   return (
     <html lang={locale} dir={localeInfo(locale).dir}>
       <body>
@@ -47,11 +49,14 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <div className="nav-links">
               <Link href={`/${locale}/civics`}>{t("nav.civics")}</Link>
               <Link href={`/${locale}/interview`}>{t("nav.interview")}</Link>
+              <Link href={`/${locale}/notes`}>{t("study.myNotes")}</Link>
               <LanguagePicker current={locale} label={t("nav.language")} />
             </div>
           </nav>
         </header>
-        <main className="wrap main">{children}</main>
+        <main className="wrap main">
+          <StudyLabelsProvider labels={studyLabels}>{children}</StudyLabelsProvider>
+        </main>
         <footer className="wrap footer">
           <p>{t("home.disclaimer")}</p>
           <p>

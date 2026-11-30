@@ -18,6 +18,7 @@ export function GET() {
         `/${code}/civics/questions`,
         `/${code}/interview`,
         `/${code}/about`,
+        `/${code}/notes`,
         ...slugs.map((s) => `/${code}/civics/topics/${s}`),
       ],
     ]),
