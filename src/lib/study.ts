@@ -5,8 +5,9 @@
 // go through this file, so adding accounts or sync later means changing only
 // this module.
 //
-// Notes are keyed by topic slug and official question number, never by page
-// text, so they survive content edits and follow the reader across languages.
+// Notes are keyed by topic slug, official question number, or official word,
+// never by page text, so they survive content edits and follow the reader
+// across languages.
 
 import { useSyncExternalStore } from "react";
 
@@ -19,9 +20,16 @@ export type StudyData = {
   saved: Record<string, number>; // topic slug -> time saved
   topicNotes: Record<string, Note>; // topic slug -> note
   questionNotes: Record<string, Note>; // question number -> note
+  wordNotes: Record<string, Note>; // official word list entry, lower case -> note
+  spelling: Record<string, Spelling>; // word or phrase practiced, lower case -> progress
 };
 
-const empty = (): StudyData => ({ version: 1, saved: {}, topicNotes: {}, questionNotes: {} });
+/** Spelling progress for one word: times missed, times right, right in a row, last practiced. */
+export type Spelling = { m: number; r: number; s: number; t: number };
+/** A word needs practice until it is spelled right twice in a row after a miss. */
+export const needsPractice = (p?: Spelling) => !!p && p.m > 0 && p.s < 2;
+
+const empty = (): StudyData => ({ version: 1, saved: {}, topicNotes: {}, questionNotes: {}, wordNotes: {}, spelling: {} });
 const EMPTY = empty();
 
 let cache: StudyData | null = null;
@@ -106,6 +114,24 @@ export function setQuestionNote(id: number, text: string): boolean {
   return write({ ...d, questionNotes: setNote(d.questionNotes, String(id), text) });
 }
 
+export function setWordNote(key: string, text: string): boolean {
+  const d = read();
+  return write({ ...d, wordNotes: setNote(d.wordNotes, key, text) });
+}
+
+/** Record practice results: key is the word or phrase, ok whether it was written correctly. */
+export function recordSpelling(results: { key: string; ok: boolean }[]): boolean {
+  if (!results.length) return true;
+  const d = read();
+  const spelling = { ...d.spelling };
+  const now = Date.now();
+  for (const { key, ok } of results) {
+    const p = spelling[key] ?? { m: 0, r: 0, s: 0, t: 0 };
+    spelling[key] = ok ? { m: p.m, r: p.r + 1, s: p.s + 1, t: now } : { m: p.m + 1, r: p.r, s: 0, t: now };
+  }
+  return write({ ...d, spelling });
+}
+
 export function clearAll(): boolean {
   cache = empty();
   emit();
@@ -118,7 +144,13 @@ export function clearAll(): boolean {
 }
 
 export function countItems(d: StudyData) {
-  return Object.keys(d.saved).length + Object.keys(d.topicNotes).length + Object.keys(d.questionNotes).length;
+  return (
+    Object.keys(d.saved).length +
+    Object.keys(d.topicNotes).length +
+    Object.keys(d.questionNotes).length +
+    Object.keys(d.wordNotes).length +
+    Object.keys(d.spelling).length
+  );
 }
 
 /** Backup file contents. */
@@ -139,6 +171,11 @@ export function importData(json: string): number | null {
   } catch {}
   if (!incoming) return null;
   const d = read();
+  const latest = (a: Record<string, Spelling>, b: Record<string, Spelling>) => {
+    const out = { ...a };
+    for (const [k, p] of Object.entries(b)) if (!out[k] || p.t > out[k].t) out[k] = p;
+    return out;
+  };
   const newer = (a: Record<string, Note>, b: Record<string, Note>) => {
     const out = { ...a };
     for (const [k, n] of Object.entries(b)) if (!out[k] || n.updated > out[k].updated) out[k] = n;
@@ -149,6 +186,8 @@ export function importData(json: string): number | null {
     saved: { ...incoming.saved, ...d.saved },
     topicNotes: newer(d.topicNotes, incoming.topicNotes),
     questionNotes: newer(d.questionNotes, incoming.questionNotes),
+    wordNotes: newer(d.wordNotes, incoming.wordNotes),
+    spelling: latest(d.spelling, incoming.spelling),
   });
   return countItems(incoming);
 }
@@ -156,6 +195,7 @@ export function importData(json: string): number | null {
 // Stored and imported data is untrusted: keep only well-formed entries.
 const SLUG = /^[a-z0-9-]{1,80}$/;
 const QID = /^(?:[1-9]|[1-9]\d|1[01]\d|12[0-8])$/; // 1..128
+const WORD = /^[a-z0-9 ,.'/-]{1,40}$/;
 
 function clean(x: unknown): StudyData | null {
   if (!x || typeof x !== "object") return null;
@@ -174,5 +214,18 @@ function clean(x: unknown): StudyData | null {
   };
   const saved: Record<string, number> = {};
   for (const [k, v] of Object.entries(obj(o.saved))) if (SLUG.test(k) && time(v)) saved[k] = time(v);
-  return { version: 1, saved, topicNotes: notes(o.topicNotes, SLUG), questionNotes: notes(o.questionNotes, QID) };
+  const count = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 1e6 ? v : 0);
+  const spelling: Record<string, Spelling> = {};
+  for (const [k, v] of Object.entries(obj(o.spelling))) {
+    const p = obj(v);
+    if (WORD.test(k)) spelling[k] = { m: count(p.m), r: count(p.r), s: count(p.s), t: time(p.t) };
+  }
+  return {
+    version: 1,
+    saved,
+    topicNotes: notes(o.topicNotes, SLUG),
+    questionNotes: notes(o.questionNotes, QID),
+    wordNotes: notes(o.wordNotes, WORD),
+    spelling,
+  };
 }

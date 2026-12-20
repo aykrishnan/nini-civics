@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { MAX_NOTE, setQuestionNote, setTopicNote, toggleSaved, useStudy } from "@/lib/study";
+import { MAX_NOTE, needsPractice, setQuestionNote, setTopicNote, setWordNote, toggleSaved, useStudy } from "@/lib/study";
 
 /** The study.* messages, passed once from the layout instead of to every card. */
 export type StudyLabels = Record<string, string>;
@@ -133,6 +133,40 @@ export function QuestionNote({ id }: { id: number }) {
       />
     </div>
   );
+}
+
+/** Note on an official list word; the same note shows wherever that word appears. */
+export function WordNote({ wordKey, word }: { wordKey: string; word: string }) {
+  const l = useStudyLabels();
+  const note = useStudy().wordNotes[wordKey];
+  const [open, setOpen] = useState(false);
+  if (!note && !open) {
+    return (
+      <button className="link-btn" onClick={() => setOpen(true)}>
+        📝 {l["study.addNote"]}
+      </button>
+    );
+  }
+  return (
+    <div className="q-note">
+      <p className="q-note-label">📝 {l["study.yourNote"]}</p>
+      <NoteEditor
+        value={note?.text ?? ""}
+        onSave={(t) => setWordNote(wordKey, t)}
+        placeholder={l["study.wordNotePlaceholder"]}
+        label={`${l["study.yourNote"]}: ${word}`}
+        autoFocus={!note}
+      />
+    </div>
+  );
+}
+
+/** Shown on a word that was misspelled in practice and not yet spelled right twice in a row. */
+export function NeedsPracticeBadge({ formKeys }: { formKeys: string[] }) {
+  const l = useStudyLabels();
+  const spelling = useStudy().spelling;
+  if (!formKeys.some((k) => needsPractice(spelling[k]))) return null;
+  return <span className="badge practice-badge">🔁 {l["english.needsPractice"]}</span>;
 }
 
 /** Saved topics as chips, shown on the civics page once anything is saved. */

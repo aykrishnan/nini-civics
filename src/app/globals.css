@@ -227,3 +227,42 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; color: var(--muted); }
   .nav-links { gap: 6px 14px; flex-wrap: wrap; font-size: 0.95rem; }
   .nav-links a { white-space: nowrap; }
 }
+
+/* English test: reading and writing */
+.big-card.english:hover { border-color: #3a8a3a; }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.rules > div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; }
+.rules h3 { color: var(--ink); }
+.choice-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.choice { display: flex; flex-direction: column; gap: 2px; text-align: start; padding: 12px 16px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); color: var(--ink); font: inherit; cursor: pointer; }
+.choice span { color: var(--muted); font-size: 0.9rem; }
+.choice.on { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+.quiz-start h2 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+.action:disabled { opacity: 0.5; cursor: not-allowed; }
+.play-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0 16px; }
+.answer-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.answer-input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 1.2rem; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--card); color: var(--ink); }
+.answer-input:focus { outline: none; border-color: var(--navy); }
+.result { margin-top: 16px; }
+.word-results { display: flex; flex-wrap: wrap; gap: 6px; font-size: 1.15rem; }
+.wr { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 8px; border-radius: 8px; background: var(--c); color: var(--c-ink); font: inherit; border: 2px solid transparent; }
+.wr small { font-size: 0.68rem; font-weight: 600; }
+.wr-case, .wr-spelling, .wr-short-missing { background: var(--warn); color: var(--ink); }
+.wr-missing, .wr-abbreviation { background: var(--b); color: var(--b-ink); text-decoration: underline wavy; text-underline-offset: 4px; }
+.wr.tap { cursor: pointer; background: var(--card); color: var(--ink); border-color: var(--line); }
+.wr.tap.wr-missing { background: var(--b); color: var(--b-ink); border-color: var(--red); }
+.diff mark { background: var(--b); color: var(--b-ink); border-radius: 3px; padding: 0 1px; }
+.big-word { font-size: 1.6rem; font-weight: 700; letter-spacing: 0.02em; margin: 8px 0; }
+.read-sentence { font-size: 1.6rem; font-weight: 600; line-height: 1.5; margin: 0.5rem 0 1rem; }
+.read-word { font: inherit; background: none; border: none; padding: 0 0.12em; margin: 0 0.05em; color: inherit; cursor: pointer; border-radius: 6px; }
+.read-word:hover, .read-word:focus-visible { background: var(--a); color: var(--a-ink); }
+.words-page .jump { margin: 0.5rem 0 1rem; }
+.word-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; margin: 8px 0; scroll-margin-top: 16px; }
+.word-card:target { border-color: var(--navy); box-shadow: 0 0 0 2px var(--a); }
+.word-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.word-text { font-size: 1.25rem; font-weight: 700; margin-inline-end: 4px; }
+.word-meaning { margin: 4px 0; }
+.word-tip { margin: 4px 0; font-size: 0.92rem; color: var(--muted); }
+.speak-btn { font-size: 1rem; line-height: 1; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+.speak-btn:hover { border-color: var(--navy); }
+.practice-badge { background: var(--b); color: var(--b-ink); }

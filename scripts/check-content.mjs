@@ -131,6 +131,44 @@ const cfg = readFileSync(join(root, "src/i18n/config.ts"), "utf8");
 for (const [, code] of cfg.matchAll(/\{ code: "([A-Za-z-]+)"/g))
   if (!existsSync(join(root, "src/i18n/messages", `${code}.json`))) err(`i18n: no messages file for "${code}"`);
 
+// English reading and writing test. vocab.json is the official USCIS lists;
+// every practice sentence may use only words from its list, every list entry
+// needs an English meaning, and translations must match the English entries.
+const eDir = join(root, "src/content/english");
+const vocab = JSON.parse(readFileSync(join(eDir, "vocab.json"), "utf8"));
+const sentences = JSON.parse(readFileSync(join(eDir, "sentences.json"), "utf8"));
+const wordInfo = JSON.parse(readFileSync(join(eDir, "words/en.json"), "utf8"));
+const entryKey = (s) => s.toLowerCase();
+const tokens = (s) => s.toLowerCase().split(/[\s/]+/).map((w) => w.replace(/[^a-z0-9']/g, "").replace(/'$/, "")).filter(Boolean);
+const allEntries = new Set();
+for (const list of ["reading", "writing"]) {
+  const words = new Set();
+  for (const entries of Object.values(vocab[list])) {
+    for (const e of entries) {
+      allEntries.add(entryKey(e));
+      tokens(e).forEach((w) => words.add(w));
+      if (!wordInfo[entryKey(e)]?.meaning) err(`english/words/en.json: no meaning for "${e}"`);
+    }
+  }
+  for (const s of sentences[list]) {
+    const bad = tokens(s.text).filter((w) => !words.has(w));
+    if (bad.length) err(`english/sentences.json (${list}): "${s.text}" uses words not on the official ${list} list: ${bad.join(", ")}`);
+    if (s.topic && !slugs.has(s.topic)) err(`english/sentences.json: unknown topic "${s.topic}"`);
+  }
+}
+for (const [k, v] of Object.entries(wordInfo)) {
+  if (!allEntries.has(k)) err(`english/words/en.json: "${k}" is not on either official list`);
+  if (v.topic && !slugs.has(v.topic)) err(`english/words/en.json: "${k}" links to unknown topic "${v.topic}"`);
+}
+for (const f of readdirSync(join(eDir, "words")).filter((f) => f !== "en.json")) {
+  const tr = JSON.parse(readFileSync(join(eDir, "words", f), "utf8"));
+  for (const [k, v] of Object.entries(wordInfo)) {
+    if (!tr[k]?.meaning) err(`english/words/${f}: no meaning for "${k}"`);
+    else if (!!v.tip !== !!tr[k].tip) err(`english/words/${f}: "${k}" ${v.tip ? "is missing" : "has an extra"} tip`);
+  }
+  for (const k of Object.keys(tr)) if (!wordInfo[k]) err(`english/words/${f}: unknown word "${k}"`);
+}
+
 const covered = new Set([...en.values()].flatMap((t) => csv(t.meta.questions).map(Number)));
 console.log(`Topics: ${en.size}. Questions explained by a topic: ${covered.size}/128.`);
 for (const w of warnings) console.warn("warn: " + w);

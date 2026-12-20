@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { clearAll, countItems, exportData, importData, toggleSaved, useStudy } from "@/lib/study";
+import { clearAll, countItems, exportData, importData, needsPractice, toggleSaved, useStudy } from "@/lib/study";
 import { useStudyLabels } from "./Study";
 
 /** Everything saved on this device, with backup, restore and delete. */
@@ -9,10 +9,14 @@ export function MyNotes({
   locale,
   titles,
   questions,
+  words,
+  forms,
 }: {
   locale: string;
   titles: Record<string, string>;
   questions: Record<number, string>;
+  words: Record<string, { text: string; anchor: string }>;
+  forms: Record<string, string>;
 }) {
   const l = useStudyLabels();
   const d = useStudy();
@@ -28,6 +32,13 @@ export function MyNotes({
   const questionNotes = Object.entries(d.questionNotes)
     .filter(([id]) => questions[Number(id)])
     .sort((a, b) => Number(a[0]) - Number(b[0]));
+  const wordNotes = Object.entries(d.wordNotes)
+    .filter(([k]) => words[k])
+    .sort((a, b) => b[1].updated - a[1].updated);
+  const toPractice = Object.entries(d.spelling)
+    .filter(([, p]) => needsPractice(p))
+    .sort((a, b) => b[1].t - a[1].t)
+    .map(([k]) => k);
   const any = countItems(d) > 0;
 
   const download = () => {
@@ -98,6 +109,36 @@ export function MyNotes({
               <p className="note-text">{n.text}</p>
             </div>
           ))}
+        </section>
+      )}
+
+      {wordNotes.length > 0 && (
+        <section>
+          <h2>{l["study.wordNotes"]}</h2>
+          {wordNotes.map(([k, n]) => (
+            <div key={k} className="note-card">
+              <Link href={`/${locale}/english/words#${words[k].anchor}`} className="note-card-title" lang="en">
+                {words[k].text}
+              </Link>
+              <p className="note-text">{n.text}</p>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {toPractice.length > 0 && (
+        <section>
+          <h2>🔁 {l["study.wordsToPractice"]}</h2>
+          <div className="chips" lang="en">
+            {toPractice.map((k) => (
+              <span key={k} className="chip">
+                {forms[k] ?? k}
+              </span>
+            ))}
+            <Link href={`/${locale}/english/writing`} className="chip chip-plain">
+              ✍️ →
+            </Link>
+          </div>
         </section>
       )}
 

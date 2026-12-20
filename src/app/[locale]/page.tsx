@@ -25,6 +25,11 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           <span className="big-title">{t("home.interview")}</span>
           <span className="big-desc">{t("home.interviewDesc")}</span>
         </Link>
+        <Link href={`/${locale}/english`} className="big-card english">
+          <span className="big-icon" aria-hidden>✏️</span>
+          <span className="big-title">{t("home.english")}</span>
+          <span className="big-desc">{t("home.englishDesc")}</span>
+        </Link>
       </div>
     </div>
   );

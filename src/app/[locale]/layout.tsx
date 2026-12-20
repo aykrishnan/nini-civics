@@ -49,6 +49,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <div className="nav-links">
               <Link href={`/${locale}/civics`}>{t("nav.civics")}</Link>
               <Link href={`/${locale}/interview`}>{t("nav.interview")}</Link>
+              <Link href={`/${locale}/english`}>{t("nav.english")}</Link>
               <Link href={`/${locale}/notes`}>{t("study.myNotes")}</Link>
               <LanguagePicker current={locale} label={t("nav.language")} />
             </div>
