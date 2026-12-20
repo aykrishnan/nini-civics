@@ -123,7 +123,7 @@
   "english.readingRule": "Lectura: usted lee una oración en voz alta. Tiene hasta tres oraciones, y leer una correctamente es suficiente para aprobar.",
   "english.writingRule": "Escritura: el oficial lee una oración en voz alta y usted la escribe. Tiene hasta tres oraciones, y escribir una que el oficial pueda entender es suficiente para aprobar.",
   "english.acceptedTitle": "En la escritura, el oficial acepta",
-  "english.accepted1": "Algunos errores de ortografía, de mayúsculas y de gramática",
+  "english.accepted1": "Algunos errores de ortografía, de mayúsculas, de puntuación y de gramática",
   "english.accepted2": "Omitir palabras cortas, si el significado sigue claro",
   "english.accepted3": "Números escritos con letras o con cifras (fifty o 50)",
   "english.failTitle": "No aprueba la escritura si escribe",
@@ -182,7 +182,7 @@
   "english.continue": "Continuar",
   "english.next": "Siguiente",
   "english.perfect": "¡Perfecto!",
-  "english.pass": "Probablemente aprobaría: el oficial acepta errores pequeños. Aun así, practique la ortografía correcta.",
+  "english.pass": "Probablemente aprobaría: el oficial acepta errores pequeños. Aun así, practique hasta escribirla sin errores.",
   "english.fail": "Todavía no. En el examen, probablemente no aprobaría.",
   "english.tooShort": "Escriba la oración completa: una o dos palabras no bastan para aprobar.",
   "english.officerDecides": "Esta revisión sigue las reglas de USCIS, pero el día de su entrevista decide el oficial.",
@@ -213,5 +213,7 @@
   "english.readMockFailed": "Todavía no. Siga practicando: toque las palabras de las que no esté seguro para escucharlas.",
   "study.wordNotePlaceholder": "¿Cómo va a recordar esta palabra o cómo se escribe?",
   "study.wordNotes": "Notas sobre palabras",
-  "study.wordsToPractice": "Palabras para practicar"
+  "study.wordsToPractice": "Palabras para practicar",
+  "english.status.punctuation": "puntuación",
+  "english.word.punctuation": "Casi: revise la puntuación."
 }

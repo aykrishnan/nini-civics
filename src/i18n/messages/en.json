@@ -123,7 +123,7 @@
   "english.readingRule": "Reading: you read one sentence out loud. You get up to three sentences, and reading one correctly passes.",
   "english.writingRule": "Writing: the officer reads one sentence out loud and you write it down. You get up to three sentences, and writing one that the officer can understand passes.",
   "english.acceptedTitle": "In writing, the officer accepts",
-  "english.accepted1": "Some spelling, capital-letter and grammar mistakes",
+  "english.accepted1": "Some spelling, capital-letter, punctuation and grammar mistakes",
   "english.accepted2": "Leaving out short words, if the meaning stays clear",
   "english.accepted3": "Numbers written as words or as digits (fifty or 50)",
   "english.failTitle": "You fail the writing test if you write",
@@ -182,7 +182,7 @@
   "english.continue": "Continue",
   "english.next": "Next",
   "english.perfect": "Perfect!",
-  "english.pass": "This would likely pass: the officer accepts small mistakes. Still, practice the correct spelling.",
+  "english.pass": "This would likely pass: the officer accepts small mistakes. Still, practice writing it exactly right.",
   "english.fail": "Not yet. On the test, this would likely not pass.",
   "english.tooShort": "Write the whole sentence: one or two words is not enough to pass.",
   "english.officerDecides": "This check follows the USCIS rules, but on the day of your interview, the officer decides.",
@@ -213,5 +213,7 @@
   "english.readMockFailed": "Not yet. Keep practicing: tap the words you are unsure of to hear them.",
   "study.wordNotePlaceholder": "How will you remember this word or its spelling?",
   "study.wordNotes": "Notes on words",
-  "study.wordsToPractice": "Words to practice"
+  "study.wordsToPractice": "Words to practice",
+  "english.status.punctuation": "punctuation",
+  "english.word.punctuation": "Almost: check the punctuation."
 }

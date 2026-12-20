@@ -4,10 +4,12 @@
 //             words that do not change the meaning; numbers as words or digits
 //   fails:    different words; an abbreviation for a dictated word; nothing or
 //             only one or two words; illegible writing
-// Punctuation errors are accepted unless they change the meaning, so
-// punctuation is ignored here. This is a practice guide, not the officer.
+// Punctuation errors are accepted unless they change the meaning, so a
+// punctuation mistake (a missing period, "DC" for "D.C.") never fails here,
+// but it is pointed out so learners still learn to write the sentence
+// correctly. This is a practice guide, not the officer.
 
-export type Status = "ok" | "case" | "spelling" | "short-missing" | "missing" | "abbreviation";
+export type Status = "ok" | "punctuation" | "case" | "spelling" | "short-missing" | "missing" | "abbreviation";
 export type WordResult = { word: string; typed?: string; status: Status };
 export type Verdict = "perfect" | "pass" | "fail";
 export type Check = { words: WordResult[]; extra: string[]; verdict: Verdict; tooShort: boolean };
@@ -22,7 +24,18 @@ const NUMBERS: [RegExp, string][] = [
 
 const key = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
 const letters = (w: string) => w.replace(/[^A-Za-z0-9]/g, "");
-const split = (s: string) => s.trim().split(/\s+/).filter((w) => key(w));
+/** Words with their punctuation; a stray "." or "," typed after a space joins the word before it. */
+const split = (s: string) =>
+  s
+    .trim()
+    .split(/\s+/)
+    .reduce<string[]>((out, w) => {
+      if (key(w)) out.push(w);
+      else if (out.length && w) out[out.length - 1] += w;
+      return out;
+    }, []);
+/** Same letters, case and punctuation, ignoring quote-style differences (' vs ’). */
+const sameText = (a: string, b: string) => a.replace(/[’‘]/g, "'") === b.replace(/[’‘]/g, "'");
 
 /** Edit distance where swapping two neighboring letters ("frist") counts as one mistake. */
 export function levenshtein(a: string, b: string): number {
@@ -93,7 +106,8 @@ export function checkSentence(expected: string, typedRaw: string): Check {
       const b = key(T[j - 1]);
       const sub = a === b ? 0 : close(a, b) ? 0.6 : INF;
       if (sub < INF && Math.abs(cost[i][j] - (cost[i - 1][j - 1] + sub)) < 1e-9) {
-        const status: Status = a !== b ? "spelling" : letters(E[i - 1]) === letters(T[j - 1]) ? "ok" : "case";
+        const status: Status =
+          a !== b ? "spelling" : letters(E[i - 1]) !== letters(T[j - 1]) ? "case" : sameText(E[i - 1], T[j - 1]) ? "ok" : "punctuation";
         words.unshift({ word: E[i - 1], typed: T[j - 1], status });
         i--;
         j--;
@@ -149,14 +163,14 @@ export function checkSentence(expected: string, typedRaw: string): Check {
   };
 }
 
-export type WordCheck = { status: "ok" | "case" | "digits" | "wrong" };
+export type WordCheck = { status: "ok" | "punctuation" | "case" | "digits" | "wrong" };
 /** Spelling drill for a single word or phrase: stricter than the test, to teach the exact spelling. */
 export function checkWord(expected: string, typed: string): WordCheck {
   const t = typed.trim().replace(/\s+/g, " ");
   if (t === expected) return { status: "ok" };
   for (const [re, words] of NUMBERS) if (t.replace(re, words) === expected && t !== expected) return { status: "digits" };
   if (letters(t).toLowerCase() === letters(expected).toLowerCase()) {
-    return { status: letters(t) === letters(expected) ? "ok" : "case" };
+    return { status: letters(t) !== letters(expected) ? "case" : sameText(t, expected) ? "ok" : "punctuation" };
   }
   return { status: "wrong" };
 }

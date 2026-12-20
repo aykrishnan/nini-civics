@@ -216,7 +216,9 @@ export function WritingPractice({
       setSentenceCheck(c);
       const progress = formsInSentence(item.text, forms).map((f) => ({
         key: f.key,
-        ok: c.words.slice(f.from, f.to).every((w) => w.status === "ok"),
+        // A missing period after "May." is not a misspelling of "May"; but for
+        // "Washington, D.C." the comma and periods are part of what is practiced.
+        ok: c.words.slice(f.from, f.to).every((w) => w.status === "ok" || (w.status === "punctuation" && !/[^a-z0-9 ]/.test(f.key))),
       }));
       finish(c.verdict !== "fail", progress);
     }

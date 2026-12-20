@@ -123,7 +123,7 @@
   "english.readingRule": "Czytanie: czytasz na głos jedno zdanie. Masz do trzech zdań, a poprawne przeczytanie jednego wystarcza, żeby zdać.",
   "english.writingRule": "Pisanie: urzędnik czyta na głos jedno zdanie, a ty je zapisujesz. Masz do trzech zdań, a zapisanie jednego tak, żeby urzędnik je zrozumiał, wystarcza, żeby zdać.",
   "english.acceptedTitle": "W pisaniu urzędnik akceptuje",
-  "english.accepted1": "Niektóre błędy w pisowni, wielkich literach i gramatyce",
+  "english.accepted1": "Niektóre błędy w pisowni, wielkich literach, interpunkcji i gramatyce",
   "english.accepted2": "Pominięcie krótkich słów, jeśli sens pozostaje jasny",
   "english.accepted3": "Liczby zapisane słowami lub cyframi (fifty albo 50)",
   "english.failTitle": "Nie zdajesz testu z pisania, jeśli zapiszesz",
@@ -182,7 +182,7 @@
   "english.continue": "Dalej",
   "english.next": "Następne",
   "english.perfect": "Idealnie!",
-  "english.pass": "To prawdopodobnie wystarczy: urzędnik akceptuje drobne błędy. Mimo to ćwicz poprawną pisownię.",
+  "english.pass": "To prawdopodobnie wystarczy: urzędnik akceptuje drobne błędy. Mimo to ćwicz, aż zapiszesz je bezbłędnie.",
   "english.fail": "Jeszcze nie. Na teście to prawdopodobnie by nie wystarczyło.",
   "english.tooShort": "Zapisz całe zdanie: jedno lub dwa słowa nie wystarczą, żeby zdać.",
   "english.officerDecides": "To sprawdzenie opiera się na zasadach USCIS, ale w dniu rozmowy decyduje urzędnik.",
@@ -213,5 +213,7 @@
   "english.readMockFailed": "Jeszcze nie. Ćwicz dalej: dotykaj słów, których nie jesteś pewien, żeby je usłyszeć.",
   "study.wordNotePlaceholder": "Jak zapamiętasz to słowo albo jego pisownię?",
   "study.wordNotes": "Notatki do słów",
-  "study.wordsToPractice": "Słowa do powtórki"
+  "study.wordsToPractice": "Słowa do powtórki",
+  "english.status.punctuation": "interpunkcja",
+  "english.word.punctuation": "Prawie: sprawdź interpunkcję."
 }

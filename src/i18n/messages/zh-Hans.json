@@ -123,7 +123,7 @@
   "english.readingRule": "阅读：您要大声读出一个句子。最多有三个句子，读对一个即可通过。",
   "english.writingRule": "书写：移民官大声读出一个句子，您把它写下来。最多有三个句子，写出一个移民官能看懂的句子即可通过。",
   "english.acceptedTitle": "在书写中，移民官可以接受",
-  "english.accepted1": "一些拼写、大写字母和语法错误",
+  "english.accepted1": "一些拼写、大写字母、标点和语法错误",
   "english.accepted2": "漏写短小的词，只要意思仍然清楚",
   "english.accepted3": "数字用单词或阿拉伯数字书写（fifty 或 50）",
   "english.failTitle": "如果您写出以下内容，书写考试不通过",
@@ -182,7 +182,7 @@
   "english.continue": "继续",
   "english.next": "下一题",
   "english.perfect": "完全正确！",
-  "english.pass": "这很可能会通过：移民官接受小错误。不过，仍请练习正确拼写。",
+  "english.pass": "这很可能会通过：移民官接受小错误。不过，仍请练习把它写得完全正确。",
   "english.fail": "还不行。在考试中，这很可能不会通过。",
   "english.tooShort": "请写出整个句子：只写一两个词不能通过。",
   "english.officerDecides": "此检查依据 USCIS 的规则，但面试当天由移民官决定。",
@@ -213,5 +213,7 @@
   "english.readMockFailed": "还不行。请继续练习：点按您不确定的单词来收听。",
   "study.wordNotePlaceholder": "您打算怎样记住这个单词或它的拼写？",
   "study.wordNotes": "单词笔记",
-  "study.wordsToPractice": "需要练习的单词"
+  "study.wordsToPractice": "需要练习的单词",
+  "english.status.punctuation": "标点",
+  "english.word.punctuation": "差一点：请检查标点符号。"
 }
